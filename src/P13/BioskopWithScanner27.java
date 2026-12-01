@@ -21,11 +21,22 @@ public class BioskopWithScanner27 {
                 while (true) {
                     System.out.print("Masukkan nama: ");
                     nama = ryuh.nextLine();
-                    System.out.print("Masukkan baris: ");
-                    baris = ryuh.nextInt();
-                    System.out.print("Masukkan kolom: ");
-                    kolom = ryuh.nextInt();
-                    ryuh.nextLine();
+
+                    while (true) {
+                        System.out.print("Masukkan baris: ");
+                        baris = ryuh.nextInt();
+                        System.out.print("Masukkan kolom: ");
+                        kolom = ryuh.nextInt();
+                        ryuh.nextLine();
+
+                        if (baris < 1 || baris > penonton.length
+                                || kolom < 1 || kolom > penonton[0].length) {
+                            System.out.println("Kursi tidak tersedia. Pilih baris 1-" + penonton.length
+                                    + " dan kolom 1-" + penonton[0].length + ".");
+                        } else {
+                            break;
+                        }
+                    }
 
                     penonton[baris - 1][kolom - 1] = nama;
 
