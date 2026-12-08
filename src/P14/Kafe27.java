@@ -1,4 +1,5 @@
 package P14;
+
 import java.util.Scanner;
 
 public class Kafe27 {
@@ -33,3 +34,25 @@ public class Kafe27 {
         Menu("Andi", true);
 
         int totalBayar = 0;
+        while (true) {
+            System.out.print("\nMasukkan nomor menu (0 untuk selesai): ");
+            int pilihanMenu = sc.nextInt();
+
+            if (pilihanMenu == 0) {
+                break;
+            }
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                continue;
+            }
+
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = sc.nextInt();
+            totalBayar += hitungTotalHarga27(pilihanMenu, banyakItem);
+        }
+
+        System.out.println("Total keseluruhan pesanan: Rp" + totalBayar);
+
+        sc.close();
+    }
+}
