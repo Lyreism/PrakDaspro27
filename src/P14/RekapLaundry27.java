@@ -4,12 +4,38 @@ import java.util.Scanner;
 
 public class RekapLaundry27 {
 
+    static String[] buatNamaHari(int jumlahHari) {
+        String[] hari = new String[jumlahHari];
+        for (int j = 0; j < jumlahHari; j++) {
+            hari[j] = "Hari ke-" + (j + 1);
+        }
+        return hari;
+    }
+
+    static String[] inputNamaLayanan(int jumlahLayanan, Scanner ryuh) {
+        String[] layanan = new String[jumlahLayanan];
+        for (int i = 0; i < jumlahLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = ryuh.nextLine();
+        }
+        return layanan;
+    }
+
+    static int[] inputHarga(String[] layanan, Scanner ryuh) {
+        int[] harga = new int[layanan.length];
+        for (int i = 0; i < layanan.length; i++) {
+            System.out.print("Harga per kg " + layanan[i] + ": ");
+            harga[i] = ryuh.nextInt();
+        }
+        return harga;
+    }
+
     static int[][] inputData(String[] layanan, String[] hari, Scanner ryuh) {
         int[][] data = new int[layanan.length][hari.length];
         for (int i = 0; i < layanan.length; i++) {
             System.out.println("\nLayanan: " + layanan[i]);
             for (int j = 0; j < hari.length; j++) {
-                System.out.print("Berat cucian hari " + hari[j] + " (kg): ");
+                System.out.print("Berat cucian " + hari[j] + " (kg): ");
                 data[i][j] = ryuh.nextInt();
             }
         }
@@ -20,14 +46,14 @@ public class RekapLaundry27 {
         System.out.println("\n=== REKAP BERAT CUCIAN (kg) ===");
         System.out.printf("%-15s %-10s", "Layanan", "Harga/kg");
         for (String h : hari) {
-            System.out.printf("%-8s", h);
+            System.out.printf("%-11s", h);
         }
         System.out.println();
 
         for (int i = 0; i < layanan.length; i++) {
             System.out.printf("%-15s %-10d", layanan[i], harga[i]);
             for (int j = 0; j < hari.length; j++) {
-                System.out.printf("%-8d", data[i][j]);
+                System.out.printf("%-11d", data[i][j]);
             }
             System.out.println();
         }
@@ -82,9 +108,15 @@ public class RekapLaundry27 {
     public static void main(String[] args) {
         Scanner ryuh = new Scanner(System.in);
 
-        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] harga = {6000, 8000, 5000, 12000};
-        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
+        System.out.print("Masukkan jumlah layanan: ");
+        int jumlahLayanan = ryuh.nextInt();
+        System.out.print("Masukkan jumlah hari: ");
+        int jumlahHari = ryuh.nextInt();
+        ryuh.nextLine(); 
+
+        String[] layanan = inputNamaLayanan(jumlahLayanan, ryuh);
+        int[] harga = inputHarga(layanan, ryuh);
+        String[] hari = buatNamaHari(jumlahHari);
 
         int[][] data = inputData(layanan, hari, ryuh);
 
